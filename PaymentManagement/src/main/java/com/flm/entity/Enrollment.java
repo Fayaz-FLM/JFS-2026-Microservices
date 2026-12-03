@@ -1,6 +1,5 @@
 package com.flm.entity;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -16,7 +15,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -24,10 +24,10 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Entity
-@Table(name = "enrollments", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_enrollments_student_course", columnNames = { "student_id", "course_id" })
-})
+@Table(name = "enrollments")
 public class Enrollment {
 
     @Id
@@ -38,13 +38,14 @@ public class Enrollment {
     private Long studentId;
 
     @Column(nullable = false, updatable = false)
-    private Long courseId;
+    private Long batchId;
 
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal amount;
+    @Column(nullable = false)
+    private Double amount;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false)
+    @Builder.Default
     private EnrollmentStatus status = EnrollmentStatus.PENDING_PAYMENT;
 
     @CreationTimestamp

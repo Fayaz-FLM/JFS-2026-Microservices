@@ -54,6 +54,7 @@ public class Student {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private StudentStatus status = StudentStatus.ACTIVE;
 
     @CreationTimestamp
@@ -63,8 +64,6 @@ public class Student {
     @UpdateTimestamp
     @Column(nullable = false)
     private LocalDateTime updatedAt;
-    
-    private boolean isActive = true;
 
     @PostPersist
     private void generateStudentCode() {

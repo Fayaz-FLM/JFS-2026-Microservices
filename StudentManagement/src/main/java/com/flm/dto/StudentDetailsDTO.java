@@ -17,9 +17,7 @@ public record StudentDetailsDTO(Long id,
 
 		String phone,
 
-		StudentStatus status,
-
-		boolean isActive
+		StudentStatus status
 
 ) {
 

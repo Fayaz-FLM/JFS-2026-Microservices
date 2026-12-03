@@ -19,6 +19,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -29,6 +30,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 @Table(name = "courses")
+@Builder
 public class Course {
 
     @Id
@@ -46,9 +48,11 @@ public class Course {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private CourseStatus status = CourseStatus.ACTIVE;
 
     @OneToMany(mappedBy = "course")
+    @Builder.Default
     private List<Batch> batches = new ArrayList<>();
 
     @CreationTimestamp

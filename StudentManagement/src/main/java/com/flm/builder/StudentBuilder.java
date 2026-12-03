@@ -27,9 +27,17 @@ public class StudentBuilder {
 			.phone(student.getPhone())
 			.email(student.getEmail())
 			.status(student.getStatus())
-			.isActive(student.isActive())
 			.build();
-		
+
+	}
+
+	public static void updateStudentFromStudentRequestDTO(Student student, StudentRequestDTO studentRequestDTO) {
+
+		student.setFirstName(studentRequestDTO.firstName());
+		student.setLastName(studentRequestDTO.lastName());
+		student.setEmail(studentRequestDTO.email());
+		student.setPhone(studentRequestDTO.phone());
+
 	}
 
 }
